@@ -1,0 +1,94 @@
+/* Glass Effect, versão web do expo-glass-effect (Liquid Glass da Apple)
+   https://docs.expo.dev/versions/latest/sdk/glass-effect/
+
+   O módulo do Expo é nativo (React Native, só iOS 26). Esta é a mesma ideia
+   feita com CSS + SVG para rodar em qualquer navegador.
+
+   Uso (equivalente às props do <GlassView>):
+     data-glass  ou  data-glass="regular"   glassEffectStyle="regular" (padrão)
+     data-glass="clear"                     glassEffectStyle="clear"
+     data-glass-interactive                 isInteractive (brilho segue o dedo/mouse e "aperta" no toque)
+     style="--glass-tint: rgba(...)"        tintColor
+     data-glass-refracao="20"               força da refração nas bordas (0 desliga). Só Chrome/Edge.
+
+   O elemento precisa ter position (relative, fixed, sticky...). Se não tiver, vira relative.
+   Todas as variáveis abaixo podem ser trocadas na classe do próprio elemento. */
+
+:where([data-glass]) {
+  position: relative;
+  --glass-tint: rgba(255, 255, 255, .10);       /* cor + transparência do vidro */
+  --glass-tint-solido: #2a2b2e;                 /* usado quando o navegador não faz desfoque */
+  --glass-blur: 16px;
+  --glass-saturacao: 180%;
+  --glass-borda: rgba(255, 255, 255, .20);      /* contorno fino */
+  --glass-brilho: rgba(255, 255, 255, .30);     /* reflexo da borda de cima */
+  --glass-luz: .14;                             /* intensidade do reflexo especular */
+  --glass-sombra: 0 10px 30px -10px rgba(0, 0, 0, .45);
+  --glass-x: 30%;
+  --glass-y: 0%;
+}
+
+:where([data-glass="clear"]) {
+  --glass-tint: rgba(255, 255, 255, .04);
+  --glass-blur: 6px;
+  --glass-saturacao: 140%;
+  --glass-luz: .10;
+}
+
+[data-glass] {
+  isolation: isolate;
+  background: var(--glass-tint);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturacao));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturacao));
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-brilho),
+    inset 0 -1px 0 0 rgba(255, 255, 255, .05),
+    inset 0 0 0 1px var(--glass-borda),
+    var(--glass-sombra);
+}
+
+/* Reflexo especular: fica entre o vidro e o conteúdo */
+[data-glass]::before {
+  content: "";
+  position: absolute; inset: 0; z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at var(--glass-x) var(--glass-y), rgba(255, 255, 255, var(--glass-luz)), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, .07), transparent 45%);
+  transition: opacity .3s;
+}
+
+/* Refração nas bordas (lente). O JS só liga isso no Chrome/Edge, que aceitam
+   filtro SVG no backdrop-filter. Nos outros fica o vidro desfocado normal. */
+.glass-refracao [data-glass][data-glass-ref] {
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturacao)) var(--glass-filtro);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturacao)) var(--glass-filtro);
+}
+
+/* isInteractive */
+:where([data-glass-interactive]) {
+  transition: scale .25s cubic-bezier(.3, 1.4, .5, 1);
+}
+[data-glass-interactive]:hover { --glass-luz: .26; }
+[data-glass-interactive]:active { scale: .96; }
+
+/* Sem suporte a desfoque: vidro vira cor sólida para não perder leitura */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-glass] { background: var(--glass-tint-solido); }
+}
+
+/* Quem pediu menos transparência no sistema */
+@media (prefers-reduced-transparency: reduce) {
+  [data-glass],
+  .glass-refracao [data-glass][data-glass-ref] {
+    background: var(--glass-tint-solido);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  [data-glass]::before { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-glass-interactive]:active { scale: none; }
+}

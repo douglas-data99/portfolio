@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predição de churn em iGaming | Douglas Caldeira Silva</title>
+  <meta name="description" content="Estudo de caso: modelos de classificação para estimar risco de inatividade em uma plataforma de iGaming, com PySpark no Databricks e validação temporal. Projeto acadêmico aplicado do MBA em Data Science e Analytics da USP/ESALQ.">
+  <link rel="canonical" href="https://zuperdata.com.br/douglas-portifolio/churn-igaming">
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Predição de churn em iGaming | Douglas Caldeira Silva">
+  <meta property="og:description" content="Dados comportamentais e transacionais para identificar risco de inatividade e apoiar decisões de relacionamento.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="/douglas-portifolio/assets/img/icone-32.png" sizes="32x32">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/douglas-portifolio/efeitos/glass-effect/glass-effect.css">
+  <link rel="stylesheet" href="/douglas-portifolio/assets/css/portfolio.css">
+</head>
+<body data-projeto="churn-igaming">
+  <a class="pular" href="#estudo">Pular para o conteúdo</a>
+
+  <header class="topo" id="topo" data-glass data-sobre="escuro">
+    <div class="largura topo__in">
+      <a class="marca" href="/douglas-portifolio" aria-label="Douglas Caldeira Silva, voltar ao portfólio">
+        <span class="marca__nome">Douglas Caldeira Silva</span>
+        <span class="marca__sep" aria-hidden="true"></span>
+        <span class="marca__zuper" aria-hidden="true">fundador da <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 191.62" aria-hidden="true" focusable="false" width="64" height="12"><path class="logo-zuper__txt" d="M 425.41122,18.339864 V 0.00201489 H 317.71985 V 24.388474 h 69.06297 l -71.40407,87.011656 v 18.33785 h 108.66683 v -24.38646 h -70.03842 z m 93.6554,113.739466 c 45.84693,0 59.11316,-26.53195 59.11316,-61.453873 V 0.00201489 H 550.86682 V 70.625457 c 0,26.531956 -9.3644,36.676983 -31.8002,36.676983 -22.82585,0 -31.99516,-10.339607 -31.99516,-36.676983 V 0.00201489 H 459.75837 V 70.625457 c 0,35.701523 13.85163,61.453873 59.30825,61.453873 z M 649.00945,74.72187 h 37.26277 c 28.09333,0 45.06643,-15.997773 45.06643,-37.457857 0,-21.850524 -16.9731,-37.06741849 -45.06643,-37.06741849 H 622.47686 V 129.93384 h 26.3375 z m 0,-24.386459 V 24.388474 h 37.26277 c 11.70563,0 18.14365,4.681432 18.14365,12.680959 0,7.998247 -6.43802,13.265978 -18.14365,13.265978 z M 870.45079,105.35152 H 794.16944 V 76.282348 h 64.38076 v -24.1906 H 794.16944 V 24.388474 h 74.91571 V 0.00201489 H 767.63684 V 129.73798 H 870.45079 Z M 980.88446,74.136851 c 23.41124,-2.731795 35.70204,-17.55825 35.70204,-36.872838 0,-21.850524 -16.97311,-37.06741849 -45.06644,-37.06741849 H 907.7247 V 129.93384 h 26.3375 l 0.19509,-55.21197 h 15.02219 l 40.77441,55.01611 h 33.94621 z M 934.25729,24.388474 h 37.26277 c 11.70563,0 18.14365,4.681432 18.14365,12.680959 0,7.998247 -6.43802,13.265978 -18.14365,13.265978 h -37.26277 z"/><path class="logo-zuper__txt" d="m 332.45245,155.68362 h -17.07387 v 35.93571 h 17.07387 c 13.78556,0 23.96666,-6.97129 23.96666,-17.99448 0,-10.96994 -10.1811,-17.94123 -23.96666,-17.94123 z m 0,30.96433 H 321.89192 V 160.655 h 10.56053 c 10.49724,0 17.26359,5.18794 17.26359,12.96985 0,7.83516 -6.76635,13.0231 -17.26359,13.0231 z m 74.87117,-3.78326 4.67947,8.75464 h 7.20907 l -19.28718,-35.93571 h -6.89278 l -19.28719,35.93571 h 7.27222 l 4.80604,-8.75464 z m -2.59274,-4.8637 h -16.25173 l 8.03108,-15.94132 z m 65.3225,-17.40043 v -4.91694 h -37.49921 v 4.91694 h 15.42972 v 31.01877 h 6.57663 v -31.01877 z m 46.85747,22.26413 4.67962,8.75464 h 7.20892 l -19.28718,-35.93571 h -6.89278 l -19.28718,35.93571 h 7.27221 l 4.80605,-8.75464 z m -2.59259,-4.8637 h -16.25187 l 8.03107,-15.94132 z"/><path fill="#008d4f" d="m 122.55541,43.195344 v 28.199913 h 48.06838 c 9.89499,0 18.4465,1.908669 25.65579,5.726007 7.35061,3.673964 13.00493,8.974969 16.96296,15.901735 4.09935,6.784672 6.15011,14.913481 6.15011,24.383851 0,9.32957 -2.05076,17.45709 -6.15011,24.38386 -3.95803,6.92677 -9.61235,12.29818 -16.96296,16.11424 -7.20929,3.67652 -15.7608,5.51478 -25.65579,5.51478 h -48.06838 v 28.19992 h 49.76416 c 16.11475,0 30.32249,-3.03903 42.62054,-9.11707 12.29818,-6.22013 21.9104,-14.84179 28.83691,-25.8688 6.92651,-11.16655 10.38848,-24.24304 10.38848,-39.22693 0,-15.12469 -3.46197,-28.201189 -10.38848,-39.226921 C 236.85051,67.154197 227.23829,58.60295 214.94011,52.524908 202.64206,46.304772 188.43432,43.195344 172.31957,43.195344 Z"/><path fill="#008d4f" d="M 3.8570281e-5,148.42689 V 126.16292 L 91.812269,15.479318 96.053073,27.989997 H 1.6963346 V 2.5001998e-5 H 126.5864 V 22.26399 l -91.60024,110.6836 -4.240676,-12.5094 H 129.767 v 27.9887 z"/></svg></span>
+      </a>
+      <nav class="nav" aria-label="Portfólio">
+        <ul class="nav__lista">
+          <li><a class="nav__link" href="/douglas-portifolio#projetos" aria-current="page">Projetos</a></li>
+          <li><a class="nav__link" href="/douglas-portifolio#experiencia">Experiência</a></li>
+          <li><a class="nav__link" href="/douglas-portifolio#competencias">Competências</a></li>
+          <li><a class="nav__link" href="/douglas-portifolio#sobre">Sobre</a></li>
+          <li><a class="nav__link" href="#contato">Contato</a></li>
+        </ul>
+        <a class="btn btn--contorno nav__cv" data-curriculo href="/douglas-portifolio/docs/curriculo-douglas-caldeira-silva.pdf" download>Baixar currículo<span class="sr"> (PDF, 350 KB)</span></a>
+      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu"><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="menu-movel" id="menu-movel" hidden>
+    <ul>
+      <li><a class="menu-movel__link" href="/douglas-portifolio#projetos">Projetos</a></li>
+      <li><a class="menu-movel__link" href="/douglas-portifolio#experiencia">Experiência</a></li>
+      <li><a class="menu-movel__link" href="/douglas-portifolio#competencias">Competências</a></li>
+      <li><a class="menu-movel__link" href="/douglas-portifolio#sobre">Sobre</a></li>
+      <li><a class="menu-movel__link" href="#contato">Contato</a></li>
+    </ul>
+    <a class="btn btn--contorno" data-curriculo href="/douglas-portifolio/docs/curriculo-douglas-caldeira-silva.pdf" download>Baixar currículo<span class="sr"> (PDF, 350 KB)</span></a>
+  </div>
+
+  <main id="estudo">
+    <noscript>
+      <section class="secao secao--branco"><div class="largura">
+        <h1>Predição de churn em iGaming</h1>
+        <p>Este estudo de caso precisa de JavaScript para ser exibido. O trabalho completo está no PDF: <a href="/douglas-portifolio/docs/tcc-douglas-caldeira-silva-churn-igaming.pdf">Ler o TCC</a>.</p>
+      </div></section>
+    </noscript>
+  </main>
+
+  <footer class="rodape" data-fundo="escuro">
+    <div class="largura rodape__in">
+      <p>© 2026 Douglas Caldeira Silva. Projeto acadêmico aplicado, MBA em Data Science e Analytics, USP/ESALQ. A empresa que cedeu os dados não é identificada.</p>
+      <a class="rodape__zuper" href="https://zuperdata.com.br" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 191.62" aria-hidden="true" focusable="false" width="64" height="12"><path class="logo-zuper__txt" d="M 425.41122,18.339864 V 0.00201489 H 317.71985 V 24.388474 h 69.06297 l -71.40407,87.011656 v 18.33785 h 108.66683 v -24.38646 h -70.03842 z m 93.6554,113.739466 c 45.84693,0 59.11316,-26.53195 59.11316,-61.453873 V 0.00201489 H 550.86682 V 70.625457 c 0,26.531956 -9.3644,36.676983 -31.8002,36.676983 -22.82585,0 -31.99516,-10.339607 -31.99516,-36.676983 V 0.00201489 H 459.75837 V 70.625457 c 0,35.701523 13.85163,61.453873 59.30825,61.453873 z M 649.00945,74.72187 h 37.26277 c 28.09333,0 45.06643,-15.997773 45.06643,-37.457857 0,-21.850524 -16.9731,-37.06741849 -45.06643,-37.06741849 H 622.47686 V 129.93384 h 26.3375 z m 0,-24.386459 V 24.388474 h 37.26277 c 11.70563,0 18.14365,4.681432 18.14365,12.680959 0,7.998247 -6.43802,13.265978 -18.14365,13.265978 z M 870.45079,105.35152 H 794.16944 V 76.282348 h 64.38076 v -24.1906 H 794.16944 V 24.388474 h 74.91571 V 0.00201489 H 767.63684 V 129.73798 H 870.45079 Z M 980.88446,74.136851 c 23.41124,-2.731795 35.70204,-17.55825 35.70204,-36.872838 0,-21.850524 -16.97311,-37.06741849 -45.06644,-37.06741849 H 907.7247 V 129.93384 h 26.3375 l 0.19509,-55.21197 h 15.02219 l 40.77441,55.01611 h 33.94621 z M 934.25729,24.388474 h 37.26277 c 11.70563,0 18.14365,4.681432 18.14365,12.680959 0,7.998247 -6.43802,13.265978 -18.14365,13.265978 h -37.26277 z"/><path class="logo-zuper__txt" d="m 332.45245,155.68362 h -17.07387 v 35.93571 h 17.07387 c 13.78556,0 23.96666,-6.97129 23.96666,-17.99448 0,-10.96994 -10.1811,-17.94123 -23.96666,-17.94123 z m 0,30.96433 H 321.89192 V 160.655 h 10.56053 c 10.49724,0 17.26359,5.18794 17.26359,12.96985 0,7.83516 -6.76635,13.0231 -17.26359,13.0231 z m 74.87117,-3.78326 4.67947,8.75464 h 7.20907 l -19.28718,-35.93571 h -6.89278 l -19.28719,35.93571 h 7.27222 l 4.80604,-8.75464 z m -2.59274,-4.8637 h -16.25173 l 8.03108,-15.94132 z m 65.3225,-17.40043 v -4.91694 h -37.49921 v 4.91694 h 15.42972 v 31.01877 h 6.57663 v -31.01877 z m 46.85747,22.26413 4.67962,8.75464 h 7.20892 l -19.28718,-35.93571 h -6.89278 l -19.28718,35.93571 h 7.27221 l 4.80605,-8.75464 z m -2.59259,-4.8637 h -16.25187 l 8.03107,-15.94132 z"/><path fill="#008d4f" d="m 122.55541,43.195344 v 28.199913 h 48.06838 c 9.89499,0 18.4465,1.908669 25.65579,5.726007 7.35061,3.673964 13.00493,8.974969 16.96296,15.901735 4.09935,6.784672 6.15011,14.913481 6.15011,24.383851 0,9.32957 -2.05076,17.45709 -6.15011,24.38386 -3.95803,6.92677 -9.61235,12.29818 -16.96296,16.11424 -7.20929,3.67652 -15.7608,5.51478 -25.65579,5.51478 h -48.06838 v 28.19992 h 49.76416 c 16.11475,0 30.32249,-3.03903 42.62054,-9.11707 12.29818,-6.22013 21.9104,-14.84179 28.83691,-25.8688 6.92651,-11.16655 10.38848,-24.24304 10.38848,-39.22693 0,-15.12469 -3.46197,-28.201189 -10.38848,-39.226921 C 236.85051,67.154197 227.23829,58.60295 214.94011,52.524908 202.64206,46.304772 188.43432,43.195344 172.31957,43.195344 Z"/><path fill="#008d4f" d="M 3.8570281e-5,148.42689 V 126.16292 L 91.812269,15.479318 96.053073,27.989997 H 1.6963346 V 2.5001998e-5 H 126.5864 V 22.26399 l -91.60024,110.6836 -4.240676,-12.5094 H 129.767 v 27.9887 z"/></svg><span class="sr">Zuper Data (abre em nova aba)</span></a>
+    </div>
+  </footer>
+
+  <script src="/douglas-portifolio/assets/js/dados.js"></script>
+  <script src="/douglas-portifolio/assets/js/estudo.js" defer></script>
+  <script src="/douglas-portifolio/assets/js/portfolio.js" defer></script>
+  <script src="/douglas-portifolio/assets/js/constelacao.js" defer></script>
+  <script src="/douglas-portifolio/efeitos/glass-effect/glass-effect.js" defer></script>
+</body>
+</html>
